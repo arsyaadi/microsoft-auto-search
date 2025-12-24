@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Microsoft Rewards Auto-Search",
+  "version": "1.0.1",
+  "description": "Automate Bing searches to earn Microsoft Rewards points with desktop, mobile, and news reading support",
+  "permissions": [
+    "storage",
+    "tabs",
+    "activeTab",
+    "declarativeNetRequest",
+    "declarativeNetRequestWithHostAccess"
+  ],
+  "host_permissions": [
+    "https://www.bing.com/*",
+    "https://rewards.bing.com/*"
+  ],
+  "background": {
+    "service_worker": "background-bundle.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.bing.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.svg",
+      "48": "icons/icon48.svg",
+      "128": "icons/icon128.svg"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.svg",
+    "48": "icons/icon48.svg",
+    "128": "icons/icon128.svg"
+  }
+}
